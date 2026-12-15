@@ -1,0 +1,13 @@
+# StreamCast: aplikasi peramalan dan simulasi jumlah streaming (Analisis Deret Waktu)
+# Batas minimum di bawah ini telah diuji pada dua kombinasi versi (lihat README, bagian "Versi yang diuji").
+streamlit>=1.38
+pandas>=2.0
+numpy>=1.26
+scipy>=1.11
+statsmodels>=0.14.2
+matplotlib>=3.8
+openpyxl>=3.1
+scikit-learn>=1.3      # metrik evaluasi MAE dan RMSE
+arch>=6.2              # OPSIONAL: estimasi GARCH(1,1) pada data aktual; aplikasi tetap berjalan tanpa paket ini
+pytest>=7.4            # hanya untuk menjalankan pengujian
+# playwright>=1.40     # OPSIONAL: hanya untuk tests/test_browser_opsional.py (lalu: playwright install chromium)

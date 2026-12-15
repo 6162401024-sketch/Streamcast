@@ -1,0 +1,400 @@
+{
+ "data": {
+  "n": 730,
+  "start": "2025-01-01",
+  "end": "2026-12-31",
+  "min": 10617.0,
+  "date_min": "2025-01-20",
+  "max": 18945.0,
+  "date_max": "2026-05-23",
+  "mean": 14451.709589041096,
+  "median": 14382.0,
+  "std": 1718.413005394678,
+  "skew": 0.2987925212547749
+ },
+ "eksplorasi": {
+  "tren_label": "meningkat",
+  "slope": 4.9946517558250205,
+  "slope_p": 1.6270339322017093e-76,
+  "r2": 0.3756767477205184,
+  "mk_tau": 0.6740104555638536,
+  "mk_p": 3.688218698024054e-24,
+  "sen_slope": 4.999231950844854,
+  "weekday": 13789.157088122605,
+  "weekend": 16114.461538461539,
+  "selisih": 2325.3044503389337,
+  "pct_weekend": 16.863282037317948,
+  "pct_weekend_kontrol_tren": 16.861544180363097,
+  "welch_p": 9.078351379985908e-63,
+  "kruskal_p": 1.316979811100292e-118,
+  "eta2_hari": 0.7906329627813553,
+  "rolling_sd_resid_ratio": 1.8231343222656708,
+  "levene_p": 0.3418866178567998,
+  "arch_lm_p": 0.0029467049069196206,
+  "periode_tinggi": {
+   "resid": {
+    "hari": 1,
+    "periode": 1
+   },
+   "ma7": {
+    "hari": 4,
+    "periode": 2
+   },
+   "zscore": {
+    "hari": 20,
+    "periode": 17
+   },
+   "iqr": {
+    "hari": 0,
+    "periode": 0
+   },
+   "persentil": {
+    "hari": 37,
+    "periode": 28
+   }
+  }
+ },
+ "pemodelan": {
+  "train": [
+   "2025-01-01",
+   "2026-08-07",
+   584
+  ],
+  "test": [
+   "2026-08-08",
+   "2026-12-31",
+   146
+  ],
+  "traits": {
+   "has_trend": true,
+   "has_weekly_seasonality": true,
+   "slope": 5.925044387851316,
+   "trend_p": 2.732967559818676e-60,
+   "weekly_p": 2.3125097254228125e-94,
+   "weekly_eta2": 0.7872831714131256
+  },
+  "model": {
+   "Holt (tren aditif)": {
+    "status": "sukses",
+    "aic": 8349.13835028544,
+    "bic": 8366.617954216754,
+    "mae": 1291.8519447571368,
+    "rmse": 1475.797899050862,
+    "lb_p": 0.0,
+    "grup_ic": "A: Pemulusan eksponensial (AIC berbasis SSE)"
+   },
+   "Holt-Winters musiman aditif (s=7)": {
+    "status": "sukses",
+    "aic": 7158.102305540853,
+    "bic": 7206.171216351963,
+    "mae": 397.5896861654276,
+    "rmse": 499.57655914662195,
+    "lb_p": 0.015836932399057136,
+    "grup_ic": "A: Pemulusan eksponensial (AIC berbasis SSE)"
+   },
+   "Holt-Winters musiman multiplikatif (s=7)": {
+    "status": "sukses",
+    "aic": 7120.4512692693725,
+    "bic": 7168.5201800804825,
+    "mae": 397.70328857948294,
+    "rmse": 493.0160751799153,
+    "lb_p": 0.004676821940323428,
+    "grup_ic": "A: Pemulusan eksponensial (AIC berbasis SSE)"
+   },
+   "ARIMA(1,1,1)": {
+    "status": "sukses",
+    "aic": 9907.468620900345,
+    "bic": 9920.573182459397,
+    "mae": 1333.1744350733327,
+    "rmse": 1481.0660414176755,
+    "lb_p": 3.9878640337186317e-281,
+    "grup_ic": "C: ARIMA/SARIMA (d=1, D=0)"
+   },
+   "SARIMA(1,1,1)(1,1,1)[7]": {
+    "status": "sukses",
+    "aic": 8723.288267804452,
+    "bic": 8745.06880610793,
+    "mae": 636.0414148981405,
+    "rmse": 760.1276496673771,
+    "lb_p": 0.011637160758016801,
+    "grup_ic": "C: ARIMA/SARIMA (d=1, D=1, s=7)"
+   },
+   "ETS(A,N,M)": {
+    "status": "sukses",
+    "aic": 8808.587730624335,
+    "bic": 8856.656641435446,
+    "mae": 413.09980736062363,
+    "rmse": 513.5981745090536,
+    "lb_p": 0.003451125462944137,
+    "grup_ic": "B: ETS (likelihood ruang keadaan)"
+   }
+  },
+  "rekomendasi": "Holt-Winters musiman aditif (s=7)",
+  "semua_kriteria_terpenuhi": false,
+  "ets_terbaik_aicc": "ETS(A,N,M)"
+ },
+ "sensitivitas_split": [
+  {
+   "Training (%)": 70,
+   "N training": 511,
+   "N testing": 219,
+   "Rekomendasi": "ETS(A,N,M)",
+   "RMSE terkecil": "ETS(A,N,M)",
+   "RMSE": 536.7671562632257
+  },
+  {
+   "Training (%)": 80,
+   "N training": 584,
+   "N testing": 146,
+   "Rekomendasi": "Holt-Winters musiman aditif (s=7)",
+   "RMSE terkecil": "Holt-Winters musiman multiplikatif (s=7)",
+   "RMSE": 493.0160751799153
+  },
+  {
+   "Training (%)": 90,
+   "N training": 657,
+   "N testing": 73,
+   "Rekomendasi": "ETS(A,Ad,M)",
+   "RMSE terkecil": "ETS(A,Ad,M)",
+   "RMSE": 522.6983037305731
+  }
+ ],
+ "peramalan": {
+  "7": {
+   "mulai": "2027-01-01",
+   "akhir": "2027-01-07",
+   "rata_rata": 15773.727363028825
+  },
+  "14": {
+   "mulai": "2027-01-01",
+   "akhir": "2027-01-14",
+   "rata_rata": 15780.680647746167
+  },
+  "30": {
+   "mulai": "2027-01-01",
+   "akhir": "2027-01-30",
+   "rata_rata": 15890.882233071678
+  }
+ },
+ "simulasi": {
+  "parameter_dasar": {
+   "n_obs": 365,
+   "start_date": "2025-01-01",
+   "mu": 12000,
+   "trend": "none",
+   "slope": 5,
+   "seasonal": false,
+   "period": 7,
+   "amplitude": 1500,
+   "phase": 0.0,
+   "noise_sd": 300,
+   "weekend": false,
+   "weekend_pct": 20,
+   "viral": false,
+   "viral_events": [],
+   "volatility": "constant",
+   "vol_periods": [],
+   "vol_viral_multiplier": 1.0,
+   "garch_omega": 4500.0,
+   "garch_alpha": 0.1,
+   "garch_beta": 0.85,
+   "seed": 123,
+   "clip_zero": false
+  },
+  "tabel": [
+   {
+    "Skenario": 1,
+    "Nama": "Tanpa tren dan tanpa musiman",
+    "Rata-rata": 12014.4709293677,
+    "Simpangan baku": 294.4766805291,
+    "Minimum": 11144.589210682,
+    "Maksimum": 12788.6839700625,
+    "Rentang": 1644.0947593806,
+    "Slope tren (per hari)": -0.1137760127,
+    "Fluktuasi (SD setelah tren)": 294.6368898299,
+    "SD bergulir 30 hari": 293.3381317487,
+    "Weekend nominal (%)": 0.0,
+    "Weekend vs weekday (%)": 0.6083492094,
+    "Dampak viral (total streaming)": 0.0,
+    "Dampak viral (% dari total)": 0.0,
+    "σ_t maks / min": 1.0,
+    "Klaster volatilitas (ACF ε²)": -0.0068436601
+   },
+   {
+    "Skenario": 2,
+    "Nama": "Dengan tren",
+    "Rata-rata": 12929.4709293677,
+    "Simpangan baku": 593.6016347372,
+    "Minimum": 11442.7586705401,
+    "Maksimum": 14344.7812408541,
+    "Rentang": 2902.022570314,
+    "Slope tren (per hari)": 4.8862239873,
+    "Fluktuasi (SD setelah tren)": 294.6368898299,
+    "SD bergulir 30 hari": 296.6508804689,
+    "Weekend nominal (%)": 0.0,
+    "Weekend vs weekday (%)": 0.5652278779,
+    "Dampak viral (total streaming)": 0.0,
+    "Dampak viral (% dari total)": 0.0,
+    "σ_t maks / min": 1.0,
+    "Klaster volatilitas (ACF ε²)": -0.0068436601
+   },
+   {
+    "Skenario": 3,
+    "Nama": "Dengan musiman",
+    "Rata-rata": 12017.68393546,
+    "Simpangan baku": 1088.9763439507,
+    "Minimum": 9950.2967216103,
+    "Maksimum": 13961.4311937646,
+    "Rentang": 4011.1344721542,
+    "Slope tren (per hari)": -0.2009996763,
+    "Fluktuasi (SD setelah tren)": 1090.2684687956,
+    "SD bergulir 30 hari": 1101.3805359997,
+    "Weekend nominal (%)": 0.0,
+    "Weekend vs weekday (%)": -11.3466476554,
+    "Dampak viral (total streaming)": 0.0,
+    "Dampak viral (% dari total)": 0.0,
+    "σ_t maks / min": 1.0,
+    "Klaster volatilitas (ACF ε²)": -0.0068436601
+   },
+   {
+    "Skenario": 4,
+    "Nama": "Dengan tren dan musiman",
+    "Rata-rata": 12932.68393546,
+    "Simpangan baku": 1200.7521345872,
+    "Minimum": 10139.8290097716,
+    "Maksimum": 15592.7545337875,
+    "Rentang": 5452.9255240159,
+    "Slope tren (per hari)": 4.7990003237,
+    "Fluktuasi (SD setelah tren)": 1090.2684687956,
+    "SD bergulir 30 hari": 1102.2734133166,
+    "Weekend nominal (%)": 0.0,
+    "Weekend vs weekday (%)": -10.5680344995,
+    "Dampak viral (total streaming)": 0.0,
+    "Dampak viral (% dari total)": 0.0,
+    "σ_t maks / min": 1.0,
+    "Klaster volatilitas (ACF ε²)": -0.0068436601
+   },
+   {
+    "Skenario": 5,
+    "Nama": "Dengan efek weekend",
+    "Rata-rata": 13668.6620176518,
+    "Simpangan baku": 1163.0517443423,
+    "Minimum": 10345.6396102924,
+    "Maksimum": 16436.8787067107,
+    "Rentang": 6091.2390964183,
+    "Slope tren (per hari)": 5.0822764457,
+    "Fluktuasi (SD setelah tren)": 1033.4777936129,
+    "SD bergulir 30 hari": 1048.1425465554,
+    "Weekend nominal (%)": 20.0,
+    "Weekend vs weekday (%)": 8.8032081201,
+    "Dampak viral (total streaming)": 0.0,
+    "Dampak viral (% dari total)": 0.0,
+    "σ_t maks / min": 1.0,
+    "Klaster volatilitas (ACF ε²)": -0.0068436601
+   },
+   {
+    "Skenario": 6,
+    "Nama": "Dengan viral event",
+    "Rata-rata": 13055.088045049,
+    "Simpangan baku": 1473.6096700113,
+    "Minimum": 10139.8290097716,
+    "Maksimum": 21256.1002107102,
+    "Rentang": 11116.2712009386,
+    "Slope tren (per hari)": 4.4691861517,
+    "Fluktuasi (SD setelah tren)": 1398.0481724894,
+    "SD bergulir 30 hari": 1278.8425419075,
+    "Weekend nominal (%)": 0.0,
+    "Weekend vs weekday (%)": -10.5716463786,
+    "Dampak viral (total streaming)": 44677.5,
+    "Dampak viral (% dari total)": 0.9375969673,
+    "σ_t maks / min": 1.0,
+    "Klaster volatilitas (ACF ε²)": -0.0068436601
+   },
+   {
+    "Skenario": 7,
+    "Nama": "Dengan volatilitas berubah",
+    "Rata-rata": 12930.9994905307,
+    "Simpangan baku": 1261.1404831857,
+    "Minimum": 9769.3587961557,
+    "Maksimum": 16593.7991338897,
+    "Rentang": 6824.440337734,
+    "Slope tren (per hari)": 4.7591093647,
+    "Fluktuasi (SD setelah tren)": 1158.4562308125,
+    "SD bergulir 30 hari": 1167.9639101087,
+    "Weekend nominal (%)": 0.0,
+    "Weekend vs weekday (%)": -10.1578671372,
+    "Dampak viral (total streaming)": 0.0,
+    "Dampak viral (% dari total)": 0.0,
+    "σ_t maks / min": 3.0,
+    "Klaster volatilitas (ACF ε²)": 0.2848939062
+   },
+   {
+    "Skenario": 8,
+    "Nama": "Dengan GARCH(1,1)",
+    "Rata-rata": 12931.9012217949,
+    "Simpangan baku": 1197.3878107648,
+    "Minimum": 10244.6804547727,
+    "Maksimum": 15647.3218690099,
+    "Rentang": 5402.6414142372,
+    "Slope tren (per hari)": 4.8265794932,
+    "Fluktuasi (SD setelah tren)": 1085.1873352178,
+    "SD bergulir 30 hari": 1097.5365490237,
+    "Weekend nominal (%)": 0.0,
+    "Weekend vs weekday (%)": -10.5159770093,
+    "Dampak viral (total streaming)": 0.0,
+    "Dampak viral (% dari total)": 0.0,
+    "σ_t maks / min": 2.2946637102,
+    "Klaster volatilitas (ACF ε²)": 0.1353206098
+   }
+  ],
+  "interpretasi": [
+   "**Rata-rata streaming tertinggi**: Skenario 5 (Dengan efek weekend) sebesar 13.669; terendah: Skenario 1 (Tanpa tren dan tanpa musiman) (12.014).",
+   "**Fluktuasi terbesar** (simpangan baku setelah tren dikeluarkan): Skenario 6 (Dengan viral event) (1.398); terkecil: Skenario 1 (Tanpa tren dan tanpa musiman) (295).",
+   "**Tren pertumbuhan terkuat** (slope regresi): Skenario 5 (Dengan efek weekend) (+5,08/hari). Skenario bertren memakai β1 yang sama, sehingga selisih slope antar skenario hanya 12,8%: perbedaan kecil berasal dari variasi acak serta komponen lain (weekend, viral) yang sedikit menggeser kemiringan.",
+   "**Perbedaan weekday-weekend terbesar (teramati)**: Skenario 3 (Dengan musiman) (-11,3%). Skenario ini tidak mengaktifkan efek weekend; selisih tersebut berasal dari fase komponen musiman s = 7 terhadap kalender (puncak/lembah sinus tidak selalu jatuh pada hari kerja), bukan dari W_t.",
+   "**Dampak viral event**: Skenario 6 (Dengan viral event) menambah +44.678 streaming (+0,94% dari total deret).",
+   "**Dampak volatilitas**: Skenario 7 (Dengan volatilitas berubah) memiliki rasio σ_t maks/min 3,00; autokorelasi ε² lag-1 = 0,285 (nilai positif menandakan pengelompokan volatilitas)."
+  ]
+ },
+ "reproduksi_seed": {
+  "seed123_dua_kali_identik": true,
+  "seed124_berbeda": true
+ },
+ "kalibrasi": {
+  "mu": 12106.008287914738,
+  "slope": 5.014278373722811,
+  "weekend_pct": 12.919512025734853,
+  "amplitude": 860.584123666945,
+  "phase": 1.566394772416848,
+  "period": 7,
+  "noise_sd": 652.7954245848701,
+  "n_obs": 730,
+  "start_date": "2025-01-01",
+  "r2": 0.8564809403761228
+ },
+ "model_pada_simulasi": {
+  "1": {
+   "rekomendasi": "Holt (tren aditif)",
+   "rmse_terkecil_vs_sinyal": "ARIMA(1,1,1)"
+  },
+  "4": {
+   "rekomendasi": "Holt-Winters musiman aditif (s=7)",
+   "rmse_terkecil_vs_sinyal": "SARIMA(1,1,1)(1,1,1)[7]"
+  },
+  "5": {
+   "rekomendasi": "Holt-Winters musiman multiplikatif (s=7)",
+   "rmse_terkecil_vs_sinyal": "SARIMA(1,1,1)(1,1,1)[7]"
+  },
+  "6": {
+   "rekomendasi": "Holt-Winters musiman aditif (s=7)",
+   "rmse_terkecil_vs_sinyal": "Holt-Winters musiman aditif (s=7)"
+  },
+  "8": {
+   "rekomendasi": "Holt-Winters musiman aditif (s=7)",
+   "rmse_terkecil_vs_sinyal": "SARIMA(1,1,1)(1,1,1)[7]"
+  }
+ },
+ "lingkungan": {
+  "detik_total": 20.6
+ }
+}

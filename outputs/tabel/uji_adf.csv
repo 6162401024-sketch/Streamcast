@@ -1,0 +1,5 @@
+Transformasi,Statistik ADF,p-value,"Kesimpulan (α = 0,05)"
+Level (tanpa diferensiasi),-1.9567866818401922,0.30583593375503415,Belum stasioner (H0 akar unit tidak ditolak)
+Diferensiasi biasa (d = 1),-10.628835061768337,5.278593050702834e-19,Stasioner (H0 akar unit ditolak)
+"Diferensiasi musiman (D = 1, lag 7)",-8.17160256592614,8.593015515160503e-13,Stasioner (H0 akar unit ditolak)
+d = 1 dan D = 1 (lag 7),-10.312406418120815,3.160260340182546e-18,Stasioner (H0 akar unit ditolak)

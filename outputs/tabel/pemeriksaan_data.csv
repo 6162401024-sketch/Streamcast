@@ -1,0 +1,10 @@
+No,Pemeriksaan,Status,Keterangan
+1,Membaca sheet StreamCast,Lolos,730 baris dibaca dari sheet 'StreamCast' (7 sheet pada workbook; hanya StreamCast yang dipakai).
+2,Kolom wajib,Lolos,Kolom Tanggal dan Jumlah_Streaming tersedia.
+3,Tipe tanggal (datetime),Lolos,Seluruh nilai pada kolom Tanggal berhasil diubah menjadi datetime.
+4,Urutan tanggal,Lolos,Data sudah terurut dari tanggal terawal.
+5,Frekuensi harian,Lolos,Data harian lengkap: 730 hari berurutan tanpa tanggal yang hilang.
+6,Nilai kosong,Lolos,Tidak ada nilai kosong pada kedua kolom.
+7,Tanggal duplikat,Lolos,Tidak ada tanggal duplikat.
+8,Nilai streaming valid,Lolos,Seluruh nilai berupa bilangan bulat positif.
+9,Jumlah observasi,Lolos,"730 observasi, sesuai instruksi proyek (1 Jan 2025 s.d. 31 Des 2026)."

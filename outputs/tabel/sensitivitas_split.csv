@@ -1,0 +1,4 @@
+Training (%),N training,N testing,Rekomendasi,RMSE terkecil,RMSE
+70,511,219,"ETS(A,N,M)","ETS(A,N,M)",536.7671562632257
+80,584,146,Holt-Winters musiman aditif (s=7),Holt-Winters musiman multiplikatif (s=7),493.0160751799153
+90,657,73,"ETS(A,Ad,M)","ETS(A,Ad,M)",522.6983037305731
